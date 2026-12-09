@@ -14,8 +14,15 @@ on:
     - cron: "0 6 * * 1"   # Mondays 06:00 UTC, so an untouched repo still gets scanned
   workflow_dispatch:
 
+# The called workflow can only downgrade this token, not widen it. The scan
+# checks out the repo and does not need write. Cap it here so a later ci-v1
+# tag move cannot pick up the repository's default GITHUB_TOKEN scopes.
+permissions: {}
+
 jobs:
   scan:
+    permissions:
+      contents: read
     uses: blubblub/security-scan/.github/workflows/scan.yml@ci-v1
     with:
       url: ""
